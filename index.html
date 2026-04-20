@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Player Registration Screen -->
+    <div id="login-screen" class="setup-screen active-screen">
+        <div class="system-window setup-window">
+            <h1 class="system-title text-center">[ SYSTEM REGISTRATION ]</h1>
+            <p class="text-dim text-center mb-4">Enter Player Credentials</p>
+            
+            <form id="registration-form">
+                <div class="input-group">
+                    <label>PLAYER NAME</label>
+                    <input type="text" id="player-name-input" required placeholder="Enter your name" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label>CLASS / TITLE</label>
+                    <input type="text" id="player-title-input" required placeholder="Enter your class/title" autocomplete="off">
+                </div>
+                <button type="submit" class="action-btn w-full mt-4">NEXT</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quest Configuration Screen -->
+    <div id="quest-setup-screen" class="setup-screen">
+        <div class="system-window setup-window">
+            <h1 class="system-title text-center">[ QUEST INITIALIZATION ]</h1>
+            <p class="text-dim text-center mb-4">Define Daily Objectives</p>
+            
+            <form id="quest-setup-form">
+                <div id="custom-quests-container">
+                    <!-- Quest Input Row 1 -->
+                    <div class="quest-input-row">
+                        <div class="input-group flex-2">
+                            <label>TASK NAME</label>
+                            <input type="text" class="q-name" required placeholder="e.g., Push-ups" value="Push-ups">
+                        </div>
+                        <div class="input-group flex-1">
+                            <label>TARGET</label>
+                            <input type="number" class="q-target" required min="1" placeholder="Qty" value="100">
+                        </div>
+                        <div class="input-group flex-time">
+                            <label>HH</label>
+                            <input type="number" class="q-hours" min="0" placeholder="0" value="0">
+                        </div>
+                        <div class="input-group flex-time">
+                            <label>MM</label>
+                            <input type="number" class="q-mins" min="0" max="59" placeholder="0" value="30">
+                        </div>
+                    </div>
+                    <!-- Quest Input Row 2 -->
+                    <div class="quest-input-row">
+                        <div class="input-group flex-2">
+                            <label>TASK NAME</label>
+                            <input type="text" class="q-name" required placeholder="e.g., Sit-ups" value="Sit-ups">
+                        </div>
+                        <div class="input-group flex-1">
+                            <label>TARGET</label>
+                            <input type="number" class="q-target" required min="1" placeholder="Qty" value="100">
+                        </div>
+                        <div class="input-group flex-time">
+                            <label>HH</label>
+                            <input type="number" class="q-hours" min="0" placeholder="0" value="0">
+                        </div>
+                        <div class="input-group flex-time">
+                            <label>MM</label>
+                            <input type="number" class="q-mins" min="0" max="59" placeholder="0" value="30">
+                        </div>
+                    </div>
+                    <!-- Quest Input Row 3 -->
+                    <div class="quest-input-row">
+                        <div class="input-group flex-2">
+                            <label>TASK NAME</label>
+                            <input type="text" class="q-name" required placeholder="e.g., Squats" value="Squats">
+                        </div>
+                        <div class="input-group flex-1">
+                            <label>TARGET</label>
+                            <input type="number" class="q-target" required min="1" placeholder="Qty" value="100">
+                        </div>
+                        <div class="input-group flex-time">
+                            <label>HH</label>
+                            <input type="number" class="q-hours" min="0" placeholder="0" value="0">
+                        </div>
+                        <div class="input-group flex-time">
+                            <label>MM</label>
+                            <input type="number" class="q-mins" min="0" max="59" placeholder="0" value="30">
+                        </div>
+                    </div>
+                    <!-- Quest Input Row 4 -->
+                    <div class="quest-input-row">
+                        <div class="input-group flex-2">
+                            <label>TASK NAME</label>
+                            <input type="text" class="q-name" required placeholder="e.g., Running (km)" value="Running">
+                        </div>
+                        <div class="input-group flex-1">
+                            <label>TARGET</label>
+                            <input type="number" class="q-target" required min="1" placeholder="Qty" value="10">
+                        </div>
+                        <div class="input-group flex-time">
+                            <label>HH</label>
+                            <input type="number" class="q-hours" min="0" placeholder="0" value="1">
+                        </div>
+                        <div class="input-group flex-time">
+                            <label>MM</label>
+                            <input type="number" class="q-mins" min="0" max="59" placeholder="0" value="0">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="action-btn w-full mt-4">INITIALIZE SYSTEM</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Initial Boot Sequence Screen -->
+    <div id="boot-sequence" class="boot-screen hidden">
+        <div class="boot-text-container" id="boot-text-container">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- Main System UI -->
+    <main id="system-ui" class="hidden">
+        <div class="system-window">
+            
+            <header class="system-header">
+                <h1 class="system-title">[ STATUS WINDOW ]</h1>
+                <div class="player-info">
+                    <span class="player-name" id="display-player-name">SUNG JINWOO</span>
+                    <span class="player-title" id="display-player-title">Shadow Monarch</span>
+                </div>
+            </header>
+
+            <nav class="system-tabs">
+                <button class="tab-btn active" data-target="status-tab">STATUS</button>
+                <button class="tab-btn" data-target="quest-tab">DAILY QUEST</button>
+                <button class="tab-btn" data-target="inventory-tab">INVENTORY</button>
+                <button class="tab-btn" id="logout-btn" style="color: var(--system-red); font-size: 0.8rem; flex: 0.5;">LOGOUT</button>
+            </nav>
+
+            <div class="tab-content-container">
+                <!-- STATUS TAB -->
+                <section id="status-tab" class="tab-pane active">
+                    <div class="level-box">
+                        <div class="level-label">LEVEL</div>
+                        <div class="level-value" id="player-level">1</div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-row">
+                            <span class="stat-name">HP</span>
+                            <div class="stat-bar-container hp-bar-bg">
+                                <div class="stat-bar hp-bar-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="stat-val">100/100</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-name">MP</span>
+                            <div class="stat-bar-container mp-bar-bg">
+                                <div class="stat-bar mp-bar-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="stat-val">10/10</span>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="attributes-grid">
+                        <div class="attr-item">
+                            <span class="attr-name">STRENGTH</span>
+                            <span class="attr-val" id="stat-str">10</span>
+                        </div>
+                        <div class="attr-item">
+                            <span class="attr-name">AGILITY</span>
+                            <span class="attr-val" id="stat-agi">10</span>
+                        </div>
+                        <div class="attr-item">
+                            <span class="attr-name">SENSE</span>
+                            <span class="attr-val" id="stat-sen">10</span>
+                        </div>
+                        <div class="attr-item">
+                            <span class="attr-name">VITALITY</span>
+                            <span class="attr-val" id="stat-vit">10</span>
+                        </div>
+                        <div class="attr-item">
+                            <span class="attr-name">INTELLIGENCE</span>
+                            <span class="attr-val" id="stat-int">10</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- QUEST TAB -->
+                <section id="quest-tab" class="tab-pane">
+                    <h2 class="quest-title">DAILY QUEST: PREPARING TO BECOME POWERFUL</h2>
+                    <p class="quest-desc text-warning">Warning: Failure to complete this quest will result in a penalty.</p>
+                    
+                    <div class="quest-list" id="dynamic-quest-list">
+                        <!-- Populated by JS -->
+                    </div>
+                    
+                    <div class="quest-status-box mt-4 hidden" id="quest-complete-msg">
+                        <p class="text-neon-blue">QUEST COMPLETED!</p>
+                        <button class="action-btn claim-btn mt-4" onclick="claimReward()">CLAIM REWARD</button>
+                    </div>
+                </section>
+
+                <!-- INVENTORY TAB -->
+                <section id="inventory-tab" class="tab-pane">
+                    <div class="inventory-grid">
+                        <div class="inv-slot has-item">
+                            <div class="item-icon sword-icon"></div>
+                            <div class="item-tooltip">Kasaka's Venom Fang</div>
+                        </div>
+                        <div class="inv-slot has-item">
+                            <div class="item-icon potion-icon"></div>
+                            <div class="item-tooltip">HP Potion (x3)</div>
+                        </div>
+                        <div class="inv-slot"></div>
+                        <div class="inv-slot"></div>
+                        <div class="inv-slot"></div>
+                        <div class="inv-slot"></div>
+                        <div class="inv-slot"></div>
+                        <div class="inv-slot"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification System -->
+    <div id="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
