@@ -2,7 +2,7 @@
 
 A highly interactive, dynamic, and visually stunning web-based "System Interface" inspired by the hit anime/manhwa _Solo Leveling_. Experience what it feels like to be a Player with your own custom daily quests, stats tracking, and a premium holographic UI.
 
-![Shadow System UI Preview](https://via.placeholder.com/800x450/030712/00e5ff?text=Shadow+System+Interface) <!-- Feel free to replace this with a real screenshot of the app -->
+![Shadow System UI Preview](https://placehold.co/800x450/030712/00e5ff?text=Shadow+System+Interface) <!-- Feel free to replace this with a real screenshot of the app -->
 
 ## ✨ Features
 
